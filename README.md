@@ -1,73 +1,125 @@
-# Welcome to your Lovable project
+<div align="center">
 
-## Project info
+<img src="goblin-project-logo.svg" alt="SponsorHub project identity" width="720" />
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+# SponsorHub
 
-## How can I edit this code?
+**Sponsorship listings and business administration concept · ShineBoost repository**
 
-There are several ways of editing your application.
+<img src="goblin-studio.webp" alt="Goblin Studio" width="56" />
 
-**Use Lovable**
+Built by **Goblin Studio** · From idea to production
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+</div>
 
-Changes made via Lovable will be committed automatically to this repo.
+---
 
-**Use your preferred IDE**
+## Overview
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+SponsorHub is the product name shown in the current application header. **ShineBoost** is the recovered repository name. The source contains a sponsorship-listing application, authenticated dashboard flows, accounting administration screens, a wallet-integration layer and Solidity contract source.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+**Status:** recovered development source; not a verified operating financial service. No deployment, real transaction, payout, contract execution or security audit is claimed.
 
-Follow these steps:
+## Features visible in source
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+- Public landing page and sponsor listing cards with country filter and tier presentation.
+- Account sign-in/sign-up and a user dashboard with sponsor forms and commission-history views.
+- Admin dashboard, accounting modules (chart of accounts, journals, reporting, payroll, periods, invoices, sponsor sales), and transaction-history screens.
+- Supabase authentication, data-storage and image-upload integration code.
+- Web3 wallet and payment UI code; draft Solidity contract source in `contracts/`.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+The last item is implementation scope, not a guarantee of payment reliability, return or entitlement. Financial actions must not be made on the basis of this recovered source.
 
-# Step 3: Install the necessary dependencies.
-npm i
+## Technology
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+| Layer | Implementation |
+|---|---|
+| Frontend | React 18, TypeScript, Vite |
+| Interface | Tailwind CSS, Radix/shadcn UI, Lucide icons |
+| Routing | React Router |
+| Data/Auth | Supabase, TanStack Query |
+| Visual reporting | Recharts |
+| Web3 integration | Wagmi and wallet connector libraries |
+| Contract source | Solidity |
+| Tests | Vitest; example scaffold test |
+
+## Development setup
+
+Prerequisites: a supported Node.js/npm toolchain compatible with Vite 5 and a **separate development/test Supabase project** whose schema and access policies match the application.
+
+Copy the source to your working directory, install dependencies and configure local development variables in an untracked `.env.local` file:
+
+```dotenv
+VITE_SUPABASE_URL=your-development-project-url
+VITE_SUPABASE_PUBLISHABLE_KEY=your-development-publishable-key
+```
+
+Do not put service-role credentials, private keys, passwords or other secrets into these browser-exposed variables.
+
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Static checks and local build commands declared by the package:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run lint
+npm run test
+npm run build
+npm run preview
+```
 
-**Use GitHub Codespaces**
+The original source includes a lockfile and deployment configuration. This audit verified the commands are declared, not that installation or a live backend succeeds. If installation is blocked by peer dependencies, review the source's existing Vercel install configuration and align the dependency versions before using a release build.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Available application routes
 
-## What technologies are used for this project?
+| Path | Screen |
+|---|---|
+| `/` | Public landing page |
+| `/sponsors` | Sponsor listing |
+| `/auth` | Authentication |
+| `/dashboard` | User dashboard |
+| `/dashboard/new`, `/dashboard/edit/:id` | Sponsor record forms |
+| `/admin` | Administration |
+| `/admin/accounting`, `/admin/platform-accounting` | Accounting workspaces |
+| `/admin/transactions` | Transaction history |
 
-This project is built with:
+## Repository layout
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```text
+.
+├── contracts/                 # Solidity source (not verified deployment)
+├── public/                    # Static assets and SPA routing rules
+├── src/
+│   ├── components/            # UI, wallet and accounting components
+│   ├── hooks/                 # Authentication and interface hooks
+│   ├── integrations/supabase/ # Client and generated database typing
+│   ├── lib/                   # Utilities and integration configuration
+│   ├── pages/                 # Route-level views
+│   └── test/                  # Example test scaffold
+├── package.json
+├── server.js
+└── DEPLOYMENT.md
+```
 
-## How can I deploy this project?
+## Deployment notes
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+This is a single-page application whose non-asset routes need to resolve to its built `dist/index.html`. Existing configuration files cover Vercel, compatible static-host redirects and App Engine. The supplied Express server is a separate hosting option, **not currently runnable out of the box** through a package start script: Express is not declared in `package.json`. Use the verified deployment approach after reviewing dependencies and environment settings. Production hosting has not been established in this audit.
 
-## Can I connect a custom domain to my Lovable project?
+## Safety and readiness
 
-Yes, you can!
+- Review database schema, row-level security, role authorization and storage rules; database migrations/policies are not included in this repository.
+- The repository contains wallet configuration and a contract source file. No mainnet payment, payout, contract deployment or token interaction was verified. Obtain independent security, regulatory and legal review before enabling any real financial activity.
+- Replace boilerplate metadata with the confirmed SponsorHub identity and reconcile the ShineBoost repository name with the owner.
+- Expand test coverage beyond the existing placeholder test. Do not assume a successful frontend build verifies the backend or any money-related workflow.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Identity
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+The new documentation logo uses the application's blue-and-gold palette and crown motif. The recovered existing favicon is retained separately at `existing-favicon.ico`; no application logo was replaced.
+
+## Ownership and assets
+
+No repository-level license was found in the recovered tree. Confirm ownership and license permissions before redistributing project source or third-party assets. The project identity above is a new, original documentation mark; it does not modify the application UI.
+
+**Built by Goblin Studio** · From idea to production
